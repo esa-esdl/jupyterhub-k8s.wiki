@@ -1,3 +1,7 @@
+## Idle Jupyterlab session will not be killed if the browser tab is not closed
+
+The expectation is that when a Jupyterlab session is idle for more than a period of time, regardless of whether the Jupyterlab browser tab is closed or not, the pod that hosts the Jupyterlab container shall be culled. However, this is not the case. This is consistent with what is written in [Jupyterhub guide ](https://zero-to-jupyterhub-with-kubernetes.readthedocs.io/en/latest/user-management.html?highlight=cull#culling-user-pods). To change this behaviour, maybe implement our own culler. At the moment this [culler](https://github.com/jupyterhub/jupyterhub/blob/6b1046697/examples/cull-idle/cull_idle_servers.py) is used by Jupyterhub.
+
 ## SSL Cert not generated (fixed)
 **UPDATE-16.10.18: the issue does not occur anymore. Possibly it was caused by some changes on the Kubernetes installed in the cluster, since we tried it in an Alpha Cluster**
 
