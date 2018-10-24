@@ -18,7 +18,9 @@ https:
         contactEmail: "admin@earthsystemdatalab.net"
 ```
 
-## Unable to use R notebook image
+## Unable to use R notebook image (workaround available)
+**UPDATE-24.10.18: this issue does not seem to occur when the node image of the nodes in user-pool is changed to `Container-Optimized OS (cos)`. The default image was `Container-Optimized OS with Containerd (cos_containerd) (beta)`. Maybe this is something that can be specified in `gcloud container clusters create`?**
+
 This is due to containerd error. Strangely, this happened only after changing to alpha edition of kubernetes in GCP. The problem happens at the image puller. After successfully pulling image from the repository, it seems to be unable to unpack the image with the following error message:
 ```
 Error: failed to create containerd container: error unpacking image: failed to extract layer sha256:7097f40a7fc9253305df23900c47fc300dc4db9bceb608f8
