@@ -1,3 +1,11 @@
+## User PVC loses reference to its PV when the cluster is re-created
+
+This is because the PV is created using a random name and thus a new PVC cannot reference it. From the user perspective, the old data cannot be retrieved. This issue has been reported to one of Jupyterhub developers [@consideratio](https://github.com/consideRatio) and is discussed in this issue https://github.com/jupyterhub/kubespawner/issues/274 although there is not yet a concrete solution. A solution could be to check if a PV with a defined name exists before creating a PVC (https://github.com/jupyterhub/kubespawner/blob/481ec0926960927300c7355c48bd03230ee857f0/kubespawner/objects.py#L417). If not, create first the PV, and then the PVC (with `volumeName` specified).
+
+## User inside Jupyterlab container is called Jovyan
+
+The expectation is that the system user inside the container is the same as the username used to login to the platform (i.e. the GitHub username)
+
 ## Idle Jupyterlab session will not be killed if the browser tab is not closed
 
 The expectation is that when a Jupyterlab session is idle for more than a period of time, regardless of whether the Jupyterlab browser tab is closed or not, the pod that hosts the Jupyterlab container shall be culled. However, this is not the case. This is consistent with what is written in [Jupyterhub guide ](https://zero-to-jupyterhub-with-kubernetes.readthedocs.io/en/latest/user-management.html?highlight=cull#culling-user-pods). To change this behaviour, maybe implement our own culler. At the moment this [culler](https://github.com/jupyterhub/jupyterhub/blob/6b1046697/examples/cull-idle/cull_idle_servers.py) is used by Jupyterhub.
