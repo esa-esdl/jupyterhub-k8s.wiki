@@ -1,4 +1,5 @@
 ## User PVC loses reference to its PV when the cluster is re-created
+**UPDATE-24.10.18: workaround in order not to lose user and hub PVs when the cluster is re-created, do the following https://github.com/jupyterhub/zero-to-jupyterhub-k8s/blob/master/CHANGELOG.md#troubleshooting---make-released-pvs-available-for-reuse**
 
 This is because the PV is created using a random name and thus a new PVC cannot reference it. From the user perspective, the old data cannot be retrieved. This issue has been reported to one of Jupyterhub developers [@consideratio](https://github.com/consideRatio) and is discussed in this issue https://github.com/jupyterhub/kubespawner/issues/274 although there is not yet a concrete solution. A solution could be to check if a PV with a defined name exists before creating a PVC (https://github.com/jupyterhub/kubespawner/blob/481ec0926960927300c7355c48bd03230ee857f0/kubespawner/objects.py#L417). If not, create first the PV, and then the PVC (with `volumeName` specified).
 
